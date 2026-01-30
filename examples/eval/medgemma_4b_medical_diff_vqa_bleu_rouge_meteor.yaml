@@ -1,0 +1,28 @@
+### model
+model_name_or_path: /public/MCOT/outputs/LLaMa-Factory/models/medgemma_4b/medical_diff_vqa/train
+
+### method
+stage: sft
+do_eval: true
+finetuning_type: full
+
+### dataset
+eval_dataset: medical_diff_vqa.test
+template: gemma3
+cutoff_len: 2048
+max_samples: 1000
+overwrite_cache: true
+preprocessing_num_workers: 4
+
+### output
+output_dir: /public/MCOT/outputs/LLaMa-Factory/models/medgemma_4b/medical_diff_vqa/test_bleu_rouge_meteor
+plot_loss: true
+overwrite_output_dir: true
+report_to: tensorboard
+logging_dir: /public/MCOT/outputs/LLaMa-Factory/tensorboard_logs/medgemma_4b/medical_diff_vqa/test_bleu_rouge_meteor
+
+### eval
+per_device_eval_batch_size: 1
+ddp_timeout: 180000000
+predict_with_generate: true
+eval_steps: 1000

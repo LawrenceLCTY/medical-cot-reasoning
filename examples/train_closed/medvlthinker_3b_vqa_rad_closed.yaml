@@ -1,0 +1,53 @@
+### model
+model_name_or_path: /public/MCOT/models/UCSC-VLAA/MedVLThinker-3B-RL_m23k
+image_max_pixels: 262144
+video_max_pixels: 16384
+trust_remote_code: true
+
+### method
+stage: sft
+do_train: true
+finetuning_type: full
+freeze_vision_tower: true
+freeze_multi_modal_projector: true
+freeze_language_model: false
+deepspeed: examples/deepspeed/ds_z3_config.json
+
+### dataset
+dataset: vqa_rad_closed_only.train
+template: qwen2_vl
+cutoff_len: 4096
+# max_samples: 100
+overwrite_cache: true
+preprocessing_num_workers: 4
+dataloader_num_workers: 4
+
+### output
+output_dir: /public/MCOT/outputs/LLaMa-Factory/models/medvlthinker_3b/vqa_rad_closed/train
+logging_steps: 100
+# save_steps: 1000
+plot_loss: true
+overwrite_output_dir: true
+save_only_model: false
+report_to: tensorboard
+logging_dir: /public/MCOT/outputs/LLaMa-Factory/tensorboard_logs/medvlthinker_3b/vqa_rad_closed/train
+
+### train
+per_device_train_batch_size: 1
+gradient_accumulation_steps: 2
+learning_rate: 1.0e-6
+num_train_epochs: 15.0
+save_strategy: epoch
+lr_scheduler_type: cosine
+weight_decay: 1.0e-2 
+warmup_ratio: 0.0 
+optim: adamw_torch
+bf16: true
+ddp_timeout: 180000000
+resume_from_checkpoint: null
+compute_accuracy: true
+
+### multi-gpu configuration
+ddp_backend: nccl
+local_rank: -1
+ddp_find_unused_parameters: false

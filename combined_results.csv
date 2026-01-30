@@ -1,0 +1,13 @@
+model,dataset,eval_accuracy,eval_loss,eval_bleu-4,eval_rouge-l,eval_meteor
+medgemma_4b,medical_diff_vqa,0.8836,0.3469,46.0982,66.2919,46.7586
+medgemma_4b,pmc_vqa,0.9447,0.2885,68.1980,76.5583,74.8062
+medgemma_4b,slake,0.9592,0.1572,57.8272,86.6517,50.3163
+medgemma_4b,vqa_rad,0.8725,0.7717,43.6850,65.7775,42.3050
+qwen2_5_vl_7b,medical_diff_vqa,0.8726,0.3272,41.4336,60.4637,41.6351
+qwen2_5_vl_7b,pmc_vqa,0.9450,0.2534,69.0202,77.2544,75.4678
+qwen2_5_vl_7b,slake,0.9487,0.1764,55.1198,83.1298,47.6939
+qwen2_5_vl_7b,vqa_rad,0.8736,0.8141,42.5154,63.2302,41.7790
+qwen2_vl_2b,medical_diff_vqa,0.8730,0.3286,42.4204,61.4619,42.6436
+qwen2_vl_2b,pmc_vqa,0.9476,0.2185,70.2178,78.3870,76.6605
+qwen2_vl_2b,slake,0.9472,0.1688,54.6509,82.4447,47.3879
+qwen2_vl_2b,vqa_rad,0.8742,0.7741,41.2843,61.9040,40.4725

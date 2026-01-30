@@ -1,0 +1,32 @@
+### model
+model_name_or_path: /public/MCOT/outputs/LLaMa-Factory/models/qwen2_5_vl_7b/slake_closed_english/train
+
+### method
+stage: sft
+do_eval: true
+do_predict: true
+finetuning_type: full
+temperature: 1e-6
+top_p: 1.0
+max_new_tokens: 4096
+
+### dataset
+eval_dataset: slake_closed_english.test
+template: qwen2_vl
+cutoff_len: 2048
+# max_samples: 1000
+overwrite_cache: true
+preprocessing_num_workers: 4
+
+### output
+output_dir: /public/MCOT/outputs/LLaMa-Factory/models/qwen2_5_vl_7b/slake_closed_english/test/slake_closed_english
+plot_loss: true
+overwrite_output_dir: true
+report_to: tensorboard
+logging_dir: /public/MCOT/outputs/LLaMa-Factory/tensorboard_logs/qwen2_5_vl_7b/slake_closed_english/test/slake_closed_english
+
+### eval
+per_device_eval_batch_size: 1
+ddp_timeout: 180000000
+predict_with_generate: true
+eval_steps: 10000

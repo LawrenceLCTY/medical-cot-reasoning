@@ -1,0 +1,30 @@
+### model
+model_name_or_path: /public/MCOT/outputs/LLaMa-Factory/models/qwen2_vl_2b/medical_diff_vqa/train
+
+### method
+stage: sft
+do_eval: true
+finetuning_type: full
+
+### dataset
+eval_dataset: medical_diff_vqa.test
+template: qwen2_vl
+cutoff_len: 2048
+max_samples: 1000
+overwrite_cache: true
+preprocessing_num_workers: 4
+
+### output
+output_dir: /public/MCOT/outputs/LLaMa-Factory/models/qwen2_vl_2b/medical_diff_vqa/test_accuracy
+plot_loss: true
+overwrite_output_dir: true
+report_to: tensorboard
+logging_dir: /public/MCOT/outputs/LLaMa-Factory/tensorboard_logs/qwen2_vl_2b/medical_diff_vqa/test_accuracy
+
+### eval
+per_device_eval_batch_size: 1
+ddp_timeout: 180000000
+compute_accuracy: true
+eval_steps: 1000
+metric_for_best_model: eval_accuracy
+greater_is_better: true
